@@ -1,0 +1,106 @@
+# Problem Statement
+
+## Project: Supply Chain Control Tower & Order Fulfilment Analytics
+
+---
+
+## Background
+
+KitchenCraft Interiors Pvt Ltd (fictional company, used for this portfolio project)
+is a modular kitchen and furniture manufacturer operating 4 production plants
+across India, sourcing raw materials from 15 suppliers, and fulfilling orders
+through direct, dealer, and online sales channels to over 200 B2B and B2C
+customers.
+
+As the business scaled, order tracking remained fragmented across three
+disconnected systems: order booking data in one system, plant-level production
+status maintained separately by each plant, and dispatch/delivery updates
+communicated informally through logistics partners. No single source of truth
+existed for order status across the full fulfilment lifecycle.
+
+## The Problem
+
+Leadership and operations teams lack real-time, unified visibility into order
+fulfilment performance. Specifically:
+
+1. **No standardized on-time delivery definition.** Each plant calculates and
+   reports "on-time" differently, making company-wide performance impossible to
+   benchmark consistently.
+
+2. **Delays are discovered reactively, not proactively.** Late orders are
+   typically identified only after a customer complaint is raised — by which
+   point no corrective action is possible.
+
+3. **Root causes are not systematically tracked.** When an order is late, there
+   is no structured way to determine whether the cause was plant capacity,
+   supplier material shortages, or logistics — leading to anecdotal blame rather
+   than data-driven resolution.
+
+4. **Supplier performance is not measured.** The business has no consolidated
+   view of which suppliers are chronically late, making vendor negotiation and
+   risk management difficult.
+
+5. **Inventory risk is invisible until it causes a production halt.** Stockouts
+   on raw materials are discovered only when they stop a production line, rather
+   than being flagged in advance.
+
+6. **No predictive capability exists.** All available reporting is historical —
+   there is no mechanism to flag which *current* orders are at risk of becoming
+   late before their promised delivery date arrives.
+
+## Objective
+
+Build a Supply Chain Control Tower analytics solution that:
+
+- Consolidates order, inventory, and procurement data into a single, consistent
+  data model
+- Calculates standardized KPIs (OTIF, on-time delivery %, stockout rate, supplier
+  performance) that mean the same thing across every plant
+- Identifies and quantifies the root causes behind delivery delays
+- Predicts, at order-booking time, the probability that a given order will be
+  delivered late — enabling proactive intervention instead of reactive damage
+  control
+
+## Scope
+
+This project covers:
+
+- Data modeling (star schema) for orders, inventory, procurement, and supporting
+  dimensions (plant, supplier, customer, product, date)
+- Synthetic data generation reflecting 3 years of realistic order history
+  (50,000+ order lines) with intentionally embedded operational problems (plant
+  capacity constraints, unreliable suppliers, seasonal demand spikes, stockouts)
+- KPI calculation and exploratory data analysis
+- A machine learning classification model to predict order delay risk
+- Dashboard architecture and DAX measure design for Power BI reporting
+
+**Out of scope**: real-time system integration, live SAP/ERP connectivity, and
+production deployment — this is a portfolio project demonstrating the analytical
+approach using synthetic data, not a production system connected to a live
+business.
+
+## Success Criteria
+
+- A clear, quantified answer to: *which plant, which supplier, and which product
+  category contribute most to delivery delays?*
+- A working delay-prediction model with measurable, defensible performance
+  (accuracy, precision, recall) and a documented rationale for model selection
+- A dashboard design that lets a manager go from a company-wide OTIF number down
+  to an individual at-risk order in a few clicks
+
+## Key Stakeholders
+
+| Stakeholder | Primary Need |
+|---|---|
+| Leadership | Single, trusted, company-wide OTIF number and trend |
+| Operations | Early warning on at-risk orders, root-cause visibility |
+| Supply Chain Manager | End-to-end cycle time breakdown by stage |
+| Procurement | Supplier on-time delivery scorecards |
+| Warehouse/Logistics | Dispatch readiness and stockout alerts |
+| Customer Service | Ability to answer "where is my order" without cross-team escalation |
+
+---
+
+*Note: This is a self-directed portfolio project built on synthetic data to
+demonstrate supply chain analytics, MIS reporting, and machine learning skills.
+It does not represent any real company's data or operations.*
